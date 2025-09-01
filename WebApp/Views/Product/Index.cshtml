@@ -1,0 +1,301 @@
+﻿@model List<WebApp.Models.Product>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Stock";
+}
+
+<div class="action-buttons mb-4">
+    <button type="button" class="btn btn-list" onclick="location.reload()">List Products</button>
+    <button type="button" class="btn btn-delete" onclick="deleteSelected()">Delete Product(s)</button>
+    <button type="button" class="btn btn-clear" onclick="clearInputs()">Clear</button>
+    <button type="button" class="btn btn-update" onclick="updateSelected()">Update</button>
+</div>
+
+<div class="add-product mb-4">
+    <div class="row g-2">
+        <div class="col">
+            <input type="text" class="form-control" id="newCode" placeholder="Code">
+        </div>
+        <div class="col">
+            <input type="text" class="form-control" id="newName" placeholder="Name">
+        </div>
+        <div class="col">
+            <input type="text" class="form-control" id="newBarcode" placeholder="Barcode">
+        </div>
+        <div class="col">
+            <input type="number" class="form-control" id="newQuantity" placeholder="Quantity">
+        </div>
+        <div class="col">
+            <input type="text" class="form-control" id="newGroup" placeholder="Group">
+        </div>
+        <div class="col">
+            <input type="text" class="form-control" id="newType" placeholder="Type">
+        </div>
+        <div class="col">
+            <input type="number" step="0.01" class="form-control" id="newTaxRate" placeholder="Tax Rate">
+        </div>
+        <div class="col">
+            <input type="number" step="0.01" class="form-control" id="newPrice" placeholder="Price">
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-save" onclick="createProduct()">Add</button>
+        </div>
+    </div>
+</div>
+
+
+<form asp-action="Index" method="get" class="d-flex">
+    <input type="text" name="searchText" class="form-control search-input"
+           placeholder="Search..." value="@ViewBag.SearchText" />
+
+    <select name="searchColumn" class="form-select filter-select ms-2 w-auto">
+        <option value="Code" selected="@(ViewBag.SearchColumn == "Code")">Code</option>
+        <option value="Name" selected="@(ViewBag.SearchColumn == "Name")">Name</option>
+        <option value="Barcode" selected="@(ViewBag.SearchColumn == "Barcode")">Barcode</option>
+        <option value="Quantity" selected="@(ViewBag.SearchColumn == "Quantity")">Quantity</option>
+        <option value="Group" selected="@(ViewBag.SearchColumn == "Group")">Group</option>
+        <option value="Type" selected="@(ViewBag.SearchColumn == "Type")">Type</option>
+        <option value="TaxRate" selected="@(ViewBag.SearchColumn == "TaxRate")">Tax Rate</option>
+        <option value="Price" selected="@(ViewBag.SearchColumn == "Price")">Price</option>
+    </select>
+
+    <button type="submit" class="btn btn-primary ms-2">Search</button>
+</form>
+
+
+<div class="table-wrapper">
+<table class="table table-striped table-hover selectable-table">
+        <thead>
+            <tr>
+                @* <th>
+                    <a asp-action="Index"
+                       asp-route-sortColumn="Id"
+                       asp-route-ascending="@(ViewBag.CurrentSortColumn == "Id" ? !ViewBag.Ascending : true)">
+                        Id @(ViewBag.CurrentSortColumn == "Id" ? (ViewBag.Ascending ? "↑" : "↓") : "")
+                    </a>
+                </th> *@
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortColumn="Code"
+                       asp-route-ascending="@(ViewBag.CurrentSortColumn == "Code" ? !ViewBag.Ascending : true)">
+                        Code @(ViewBag.CurrentSortColumn == "Code" ? (ViewBag.Ascending ? "↑" : "↓") : "")
+                    </a>
+                </th>
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortColumn="Name"
+                       asp-route-ascending="@(ViewBag.CurrentSortColumn == "Name" ? !ViewBag.Ascending : true)">
+                        Name @(ViewBag.CurrentSortColumn == "Name" ? (ViewBag.Ascending ? "↑" : "↓") : "")
+                    </a>
+                </th>
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortColumn="Barcode"
+                       asp-route-ascending="@(ViewBag.CurrentSortColumn == "Barcode" ? !ViewBag.Ascending : true)">
+                        Barcode @(ViewBag.CurrentSortColumn == "Barcode" ? (ViewBag.Ascending ? "↑" : "↓") : "")
+                    </a>
+                </th>
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortColumn="Stock"
+                       asp-route-ascending="@(ViewBag.CurrentSortColumn == "Stock" ? !ViewBag.Ascending : true)">
+                        Stock @(ViewBag.CurrentSortColumn == "Stock" ? (ViewBag.Ascending ? "↑" : "↓") : "")
+                    </a>
+                </th>
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortColumn="Group"
+                       asp-route-ascending="@(ViewBag.CurrentSortColumn == "Group" ? !ViewBag.Ascending : true)">
+                        Group @(ViewBag.CurrentSortColumn == "Group" ? (ViewBag.Ascending ? "↑" : "↓") : "")
+                    </a>
+                </th>
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortColumn="Type"
+                       asp-route-ascending="@(ViewBag.CurrentSortColumn == "Type" ? !ViewBag.Ascending : true)">
+                        Type @(ViewBag.CurrentSortColumn == "Type" ? (ViewBag.Ascending ? "↑" : "↓") : "")
+                    </a>
+                </th>
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortColumn="TaxRate"
+                       asp-route-ascending="@(ViewBag.CurrentSortColumn == "TaxRate" ? !ViewBag.Ascending : true)">
+                        TaxRate @(ViewBag.CurrentSortColumn == "TaxRate" ? (ViewBag.Ascending ? "↑" : "↓") : "")
+                    </a>
+                </th>
+                <th>
+                    <a asp-action="Index"
+                       asp-route-sortColumn="Price"
+                       asp-route-ascending="@(ViewBag.CurrentSortColumn == "Price" ? !ViewBag.Ascending : true)">
+                        Price @(ViewBag.CurrentSortColumn == "Price" ? (ViewBag.Ascending ? "↑" : "↓") : "")
+                    </a>
+                </th>
+            </tr>
+        </thead>
+
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr data-id="@item.Id">
+                <td>@item.Code</td>
+                <td>@item.Name</td>
+                <td>@item.Barcode</td>
+                <td>@item.Quantity</td>
+                <td>@item.Group</td>
+                <td>@item.Type</td>
+                <td>@item.TaxRate %</td>
+                <td>@item.Price ₺</td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>
+
+@section Scripts {
+    <script>
+        let editedRow = null;
+
+        document.querySelectorAll(".selectable-table tbody tr").forEach(row => {
+            row.querySelectorAll("td").forEach((cell, index) => {
+                cell.addEventListener("dblclick", () => {
+                    // Eğer ID sütunu ise çık
+                    if (index === 0) return;
+
+                    // başka satır editleme halindeyse engelle
+                    if (editedRow && editedRow !== row) {
+                        return;
+                    }
+
+                    editedRow = row;
+
+                    // Id hariç tüm hücreleri editlenebilir yap
+                    for (let i = 1; i < row.cells.length; i++) {
+                        row.cells[i].setAttribute("contenteditable", "true");
+                    }
+                });
+            });
+        });
+
+        function deleteSelected() {
+            let selectedRow = document.querySelector(".selectable-table tr.selected");
+            if (!selectedRow) {
+                alert("Please select a row to delete!");
+                return;
+            }
+
+            // Id'yi hücreden değil, data-id attribute'undan al
+            let id = selectedRow.getAttribute("data-id");
+
+            if (confirm(`Do you want to delete product ID ${id}?`)) {
+                fetch(`/Product/Delete/${id}`, {
+                    method: "POST"
+                })
+                .then(res => {
+                    if (res.ok) {
+                        selectedRow.remove(); // tabloyu yenilemeden satırı kaldır
+                        alert("Product deleted.");
+                    } else {
+                        alert("Deletion failed!");
+                    }
+                });
+            }
+        }
+
+
+        function createProduct() {
+            const product = {
+                Code: document.getElementById("newCode").value,
+                Name: document.getElementById("newName").value,
+                Barcode: document.getElementById("newBarcode").value,
+                Quantity: parseInt(document.getElementById("newQuantity").value),
+                Group: document.getElementById("newGroup").value,
+                Type: document.getElementById("newType").value,
+                TaxRate: parseFloat(document.getElementById("newTaxRate").value),
+                Price: parseFloat(document.getElementById("newPrice").value)
+            };
+
+            fetch("/Product/CreateAjax", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(product)
+            })
+                    .then(async res => {
+            const data = await res.json().catch(() => null);
+
+            if (res.ok) {
+                alert("Product added successfully!");
+                location.reload(); // sayfayı yenileyip listeden tekrar çek
+            } else {
+                alert("Product could not be added!");
+            }
+        });
+
+        }
+
+        function clearInputs() {
+            document.querySelectorAll(".add-product input").forEach(input => input.value = "");
+        }
+
+                function searchProducts() {
+            let searchText = document.querySelector(".search-input").value;
+            let searchColumn = document.querySelector(".filter-select").value;
+
+            window.location.href = `/Product/Index?searchColumn=${searchColumn}&searchText=${encodeURIComponent(searchText)}`;
+        }
+
+        let editing = false;
+        function updateSelected() {
+            if (!editedRow) {
+                alert("First select the row you want to edit by double-clicking it!");
+                return;
+            }
+
+            let id = editedRow.getAttribute("data-id");
+
+            function toInt(val) {
+                return val.trim() === "" ? null : parseInt(val.trim());
+            }
+            function toFloat(val) {
+                return val.trim() === "" ? null : parseFloat(val.trim());
+            }
+
+            const product = {
+                Id: parseInt(id),
+                Code: editedRow.cells[0].innerText.trim(),
+                Name: editedRow.cells[1].innerText.trim(),
+                Barcode: editedRow.cells[2].innerText.trim(),
+                Quantity: toInt(editedRow.cells[3].innerText),
+                Group: editedRow.cells[4].innerText.trim(),
+                Type: editedRow.cells[5].innerText.trim(),
+                TaxRate: toFloat(editedRow.cells[6].innerText),
+                Price: toFloat(editedRow.cells[7].innerText)
+            };
+
+            fetch(`/Product/EditAjax/${id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(product)
+            })
+            .then(res => {
+                if (res.ok) {
+                    alert("Product updated!");
+                    location.reload();
+                } else {
+                    alert("Update failed!");
+                }
+            });
+
+            // edit modunu kapat
+            for (let i = 1; i < editedRow.cells.length; i++) {
+                editedRow.cells[i].removeAttribute("contenteditable");
+            }
+            editedRow.classList.remove("editing");
+            editedRow = null;
+        }
+
+
+
+    </script>
+}

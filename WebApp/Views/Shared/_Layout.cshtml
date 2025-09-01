@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebApp</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebApp.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar bg-custom p-2" id="sidebar">
+            <div class="d-flex align-items-center mb-3">
+                <button id="sidebarToggle">☰</button>
+                <img src="~/logo.png" class="logo ms-2" alt="Logo" />
+            </div>
+
+
+            <ul class="list-unstyled mt-3">
+                <li>
+                    <a class="nav-link d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                        <img src="~/home.png" class="icon">
+                        <span class="text">Home Page</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-link d-flex align-items-center" asp-controller="Product" asp-action="Index">
+                        <img src="~/stock.png" class="icon">
+                        <span class="text">Stock</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-link d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                        <img src="~/profile.png" class="icon">
+                        <span class="text">Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-link d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                        <img src="~/about.png" class="icon">
+                        <span class="text">About</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-link d-flex align-items-center" asp-controller="Settings" asp-action="Index">
+                        <img src="~/settings.png" class="icon">
+                        <span class="text">Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- İçerik -->
+        <div class="content flex-grow-1 p-4">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        document.getElementById("sidebarToggle").addEventListener("click", function () {
+            document.getElementById("sidebar").classList.toggle("collapsed");
+        });
+    </script>
+
+    <script>
+        document.querySelectorAll(".selectable-table tbody tr").forEach(row => {
+          row.addEventListener("click", () => {
+            row.classList.toggle("selected"); // tıklayınca seç/kaldır
+          });
+        });
+    </script>
+
+    <script>
+        document.querySelectorAll(".selectable-table tbody tr").forEach(row => {
+            // Tek tık = satır seç
+            row.addEventListener("click", () => {
+                document.querySelectorAll(".selectable-table tbody tr").forEach(r => r.classList.remove("selected"));
+                row.classList.add("selected");
+            });
+
+            // Çift tık = hücreyi düzenlemeye aç
+            row.querySelectorAll("td").forEach(cell => {
+                cell.addEventListener("dblclick", () => {
+                    // Zaten editing modundaysa çık
+                    if (cell.classList.contains("editing")) return;
+
+                    let oldValue = cell.innerText;
+                    cell.classList.add("editing");
+                    cell.innerHTML = `<input type="text" value="${oldValue}">`;
+
+                    let input = cell.querySelector("input");
+                    input.focus();
+
+                    // Enter veya blur ile kaydet
+                    input.addEventListener("blur", () => {
+                        cell.classList.remove("editing");
+                        cell.innerText = input.value;
+                    });
+                    input.addEventListener("keydown", e => {
+                        if (e.key === "Enter") {
+                            input.blur();
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36401.2
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApp", "WebApp.csproj", "{9CC973E4-AB25-4B78-AE42-97CFE45AB67B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebAPI_V1", "..\Stok Takip\WebAPI_V1\WebAPI_V1.csproj", "{D09674EA-9067-5DA8-DFC7-387D69409E0F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9CC973E4-AB25-4B78-AE42-97CFE45AB67B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9CC973E4-AB25-4B78-AE42-97CFE45AB67B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9CC973E4-AB25-4B78-AE42-97CFE45AB67B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9CC973E4-AB25-4B78-AE42-97CFE45AB67B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D09674EA-9067-5DA8-DFC7-387D69409E0F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D09674EA-9067-5DA8-DFC7-387D69409E0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D09674EA-9067-5DA8-DFC7-387D69409E0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D09674EA-9067-5DA8-DFC7-387D69409E0F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {250C8C2A-CB13-4E53-8AB6-01C4DFC29149}
+	EndGlobalSection
+EndGlobal

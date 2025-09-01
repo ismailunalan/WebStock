@@ -1,0 +1,77 @@
+﻿@model WebApp.Controllers.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Stock Tracking";
+}
+
+<div class="container mt-4">
+    <h2>Stock Management Panel</h2>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Product</h5>
+                    <p class="display-6">@Model.TotalProducts</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Total Budget</h5>
+                    <p class="display-6">@Model.TotalValue ₺</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Most Stocked Product</h5>
+                    @if (Model.MostStocked != null)
+                    {
+                        <p class="h5">@Model.MostStocked.Name</p>
+                        <p class="text-muted">@Model.MostStocked.Quantity piece</p>
+                    }
+                    else
+                    {
+                        <p>Ürün yok</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <h4>
+            Products Under Critical Stock (Threshold: @Model.CriticalThreshold)
+            <span class="badge bg-danger">@Model.CriticalProducts.Count</span>
+        </h4>
+        @if (Model.CriticalProducts.Any())
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th>Quantity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.CriticalProducts)
+                    {
+                        <tr>
+                            <td>@p.Code</td>
+                            <td>@p.Name</td>
+                            <td>@p.Quantity</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-success">No products under critical stock!</p>
+        }
+    </div>
+</div>
